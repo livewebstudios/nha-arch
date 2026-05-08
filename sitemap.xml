@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nha-arch.com/</loc><priority>1.0</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/about.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/custom-home-design.html</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/home-additions.html</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/home-renovations.html</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/planning-zoning.html</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/case-study-1.html</loc><priority>0.7</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://nha-arch.com/case-study-2.html</loc><priority>0.7</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://nha-arch.com/case-study-3.html</loc><priority>0.7</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://nha-arch.com/projects.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/service-areas.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://nha-arch.com/contact.html</loc><priority>0.8</priority><changefreq>yearly</changefreq></url>
+</urlset>

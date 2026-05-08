@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/stitch_architect_portfolio_website/
+
+Sitemap: https://nha-arch.com/sitemap.xml

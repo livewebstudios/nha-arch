@@ -1,0 +1,15 @@
+{
+  "name": "nha-arch",
+  "version": "1.0.0",
+  "description": "NHA Architects website",
+  "main": "index.html",
+  "devDependencies": {},
+  "scripts": {
+    "start": "npx http-server . -p 8081 -c-1",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Live Web Studios",
+  "license": "ISC",
+  "type": "commonjs"
+}
