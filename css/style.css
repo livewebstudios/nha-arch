@@ -155,37 +155,70 @@ p { margin-bottom: 1rem; }
 }
 
 /* ============================================================
-   NAVIGATION BUBBLE
+   NAVIGATION (transparent header + top gradient backdrop)
    ============================================================ */
 .site-header {
   position: fixed;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 2rem);
-  max-width: var(--max-width);
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 1000;
-  transition: top 0.3s ease;
+  pointer-events: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
 }
+.site-header.is-scrolled {
+  background: rgba(45, 50, 60, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+.is-home .site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 220px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+.is-home .site-header.is-scrolled::before { opacity: 0; }
 .nav-bubble {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--color-white);
-  border-radius: var(--radius-nav);
-  box-shadow: var(--shadow-nav);
-  padding: 0.75rem 1rem 0.75rem 1.5rem;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0.75rem 1.25rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  pointer-events: auto;
   overflow: visible;
+  transition: padding 0.3s ease;
+}
+.site-header.is-scrolled .nav-bubble {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
 }
 .nav-bubble__logo {
   display: flex;
   align-items: center;
-  margin: -12px 0;
 }
 .nav-bubble__logo img {
-  height: 62px;
+  height: 56px;
   width: auto;
+  display: block;
+  transition: height 0.3s ease;
 }
+.site-header.is-scrolled .nav-bubble__logo img { height: 28px; }
 .nav-bubble__links {
   display: none;
   align-items: center;
@@ -193,15 +226,16 @@ p { margin-bottom: 1rem; }
 }
 .nav-bubble__link {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-navy);
-  padding: 0.5rem 0.7rem;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 0.5rem 0.8rem;
   border-radius: 20px;
   transition: color 0.25s ease, background 0.25s ease;
   white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .nav-bubble__link:hover,
 .nav-bubble__link.active {
@@ -217,15 +251,19 @@ p { margin-bottom: 1rem; }
   align-items: center;
   gap: 0.25rem;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-navy);
-  padding: 0.5rem 0.7rem;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 0.5rem 0.8rem;
   border-radius: 20px;
   transition: color 0.25s ease;
   white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .nav-dropdown__trigger:hover {
   color: var(--color-orange);
@@ -279,19 +317,22 @@ p { margin-bottom: 1rem; }
 /* Nav CTA */
 .nav-bubble__cta {
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: var(--color-navy);
+  background: var(--color-orange);
   color: var(--color-white);
-  padding: 0.6rem 1.25rem;
+  padding: 0.65rem 1.35rem;
   border-radius: 24px;
-  transition: background 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease;
   white-space: nowrap;
+  margin-left: 0.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 .nav-bubble__cta:hover {
-  background: var(--color-orange);
+  background: var(--color-white);
+  color: var(--color-navy);
 }
 
 /* Hamburger */
@@ -300,17 +341,21 @@ p { margin-bottom: 1rem; }
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 .hamburger span {
   display: block;
   width: 100%;
   height: 2px;
-  background: var(--color-navy);
+  background: var(--color-white);
   border-radius: 2px;
   transition: all 0.3s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 .hamburger.is-active span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
@@ -371,7 +416,11 @@ p { margin-bottom: 1rem; }
 @media (min-width: 1024px) {
   .nav-bubble__links { display: flex; }
   .hamburger { display: none; }
-  .nav-bubble { padding: 0.6rem 1.5rem 0.6rem 2rem; }
+  .nav-bubble { padding: 1rem 2rem; }
+  .nav-bubble__logo img { height: 124px; }
+  .is-home .site-header::before { height: 280px; }
+  .site-header.is-scrolled .nav-bubble { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .site-header.is-scrolled .nav-bubble__logo img { height: 62px; }
 }
 
 /* ============================================================
@@ -969,8 +1018,10 @@ p { margin-bottom: 1rem; }
   max-width: 320px;
 }
 .site-footer__brand img {
-  height: 40px;
+  height: 120px;
   width: auto;
+  display: block;
+  margin-bottom: 0.75rem;
 }
 .footer-bottom {
   max-width: var(--max-width);
@@ -987,10 +1038,31 @@ p { margin-bottom: 1rem; }
 }
 .footer-bottom a { color: rgba(255,255,255,0.45); transition: color 0.25s ease; }
 .footer-bottom a:hover { color: var(--color-orange); }
+.lws-credit {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.lws-credit__text {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+.lws-credit__text a {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+.lws-credit__text a:hover { color: var(--color-orange); }
+.lws-badge {
+  display: inline-block;
+  line-height: 0;
+}
 .lws-badge img {
-  height: 36px;
-  width: auto;
-  opacity: 0.7;
+  width: 160px;
+  height: auto;
+  display: block;
+  opacity: 0.85;
   transition: opacity 0.25s ease;
 }
 .lws-badge:hover img { opacity: 1; }
@@ -1109,5 +1181,9 @@ p { margin-bottom: 1rem; }
   .stat__num { font-size: 2rem; }
 }
 @media (max-width: 767px) {
-  .site-header { top: 0.75rem; width: calc(100% - 1.5rem); }
+  .nav-bubble { padding: 0.65rem 1rem; }
+  .nav-bubble__logo img { height: 44px; }
+  .is-home .site-header::before { height: 160px; }
+  .site-header.is-scrolled .nav-bubble { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  .site-header.is-scrolled .nav-bubble__logo img { height: 22px; }
 }

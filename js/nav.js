@@ -14,6 +14,9 @@
 
   /* ---------- HELPERS ---------- */
   var currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (currentPage === '' || currentPage === 'index.html') {
+    document.body.classList.add('is-home');
+  }
   function isActive(href) {
     var h = (href || '').toLowerCase();
     if (h === currentPage) return true;
@@ -27,7 +30,7 @@
     + '<header class="site-header">'
     + '  <div class="nav-bubble">'
     + '    <a href="index.html" class="nav-bubble__logo" aria-label="NHA Architects home">'
-    + '      <img src="images/logo.png" alt="NHA Architects" width="160" height="62">'
+    + '      <img src="images/logowhite-trans.png" alt="NHA Architects">'
     + '    </a>'
     + '    <div class="nav-bubble__links">'
     + '      <a href="index.html" class="nav-bubble__link' + ac('index.html') + '">HOME</a>'
@@ -91,7 +94,7 @@
     + '<footer class="site-footer">'
     + '  <div class="footer-grid">'
     + '    <div class="site-footer__brand">'
-    + '      <img src="images/logo.png" alt="NHA Architects" height="40">'
+    + '      <img src="images/logowhite-trans.png" alt="NHA Architects">'
     + '      <p>Residential architecture, additions, renovations, and zoning approvals across Bergen County and the tri-state region.</p>'
     + '      <p style="margin-top:0.75rem;"><a href="https://www.facebook.com/nha.arch?ref=embed_page" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.8);">Facebook</a></p>'
     + '    </div>'
@@ -127,9 +130,12 @@
     + '  </div>'
     + '  <div class="footer-bottom">'
     + '    <div>&copy; ' + year + ' NHA Architects. All rights reserved.</div>'
-    + '    <a href="https://livewebstudios.com" target="_blank" rel="noopener" class="lws-badge">'
-    + '      <img src="images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios">'
-    + '    </a>'
+    + '    <div class="lws-credit">'
+    + '      <span class="lws-credit__text">Powered by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a></span>'
+    + '      <a href="https://livewebstudios.com" target="_blank" rel="noopener" class="lws-badge" aria-label="Verified &amp; Secured by Live Web Studios">'
+    + '        <img src="images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios">'
+    + '      </a>'
+    + '    </div>'
     + '  </div>'
     + '</footer>';
 
