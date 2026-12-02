@@ -365,3 +365,9 @@ form[data-state="sent"] .form-status{font-size:clamp(26px,7vw,34px);font-weight:
 @media (prefers-reduced-motion: reduce){
   .sheen{display:none}
 }
+
+/* touch: the phone link and the sticky bar links get a 44px hit area without changing how they look */
+@media (pointer:coarse){
+  .form__phone,.bar__nav a{position:relative}
+  .form__phone::after,.bar__nav a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;translate:0 -50%}
+}

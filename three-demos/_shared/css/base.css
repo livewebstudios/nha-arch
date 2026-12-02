@@ -84,3 +84,10 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .form-status{margin:0}
 .form-status:empty{display:none}
 form[data-state="sent"]>*:not(.form-status){display:none}
+
+/* ---------- tap targets on small screens: footer links get a 44px row ---------- */
+@media (max-width:900px){
+  .site-footer__info a,.site-footer__links a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .site-footer__info{flex-direction:column;align-items:flex-start;gap:0}
+  .site-footer__info span{padding:2px 0 4px}
+}

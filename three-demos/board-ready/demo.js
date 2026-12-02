@@ -75,7 +75,8 @@
     }
     if (target) target.focus({ preventScroll: true });
     if (!M.reduced) {
-      gsap.fromTo(formTile, { boxShadow: '0 0 0 0 rgba(221,110,0,.9)' }, { boxShadow: '0 0 0 10px rgba(221,110,0,0)', duration: 0.7, ease: 'power2.out', clearProps: 'boxShadow' });
+      var orangeRgb = window.getComputedStyle(document.documentElement).getPropertyValue('--orange-rgb').trim() || '221,110,0';
+      gsap.fromTo(formTile, { boxShadow: '0 0 0 0 rgba(' + orangeRgb + ',.9)' }, { boxShadow: '0 0 0 10px rgba(' + orangeRgb + ',0)', duration: 0.7, ease: 'power2.out', clearProps: 'boxShadow' });
     }
   }
 

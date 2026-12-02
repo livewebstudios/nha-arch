@@ -89,7 +89,7 @@
     get fine() { return mqFine.matches; },
 
     /* pointerParallax(root, layers, opts)
-       layers: [{ el: Element|selector, depth: px at the root's edges }]
+       layers: [{ el: Element|selector, depth: px at the root's edges, depthY: optional, vertical depth if different }]
        Positive depth moves with the pointer, negative against it.
        Runs only on fine pointers, only while root is on screen.
        Returns { setFactor(f), kill() }. setFactor(0.5) halves the depth (used behind open cards). */
@@ -101,7 +101,7 @@
 
       var items = [];
       layers.forEach(function (l) {
-        toArray(l.el).forEach(function (el) { items.push({ el: el, depth: l.depth }); });
+        toArray(l.el).forEach(function (el) { items.push({ el: el, depth: l.depth, depthY: l.depthY === undefined ? l.depth : l.depthY }); });
       });
       var tx = 0, ty = 0, cx = 0, cy = 0, factor = 1, cf = 1, onScreen = true, dead = false;
 
@@ -135,7 +135,7 @@
           var i, it;
           for (i = 0; i < items.length; i++) {
             it = items[i];
-            it.el.style.translate = (cx * it.depth * cf).toFixed(2) + 'px ' + (cy * it.depth * cf).toFixed(2) + 'px';
+            it.el.style.translate = (cx * it.depth * cf).toFixed(2) + 'px ' + (cy * it.depthY * cf).toFixed(2) + 'px';
           }
           return Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001 || Math.abs(factor - cf) > 0.001;
         }

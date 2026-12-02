@@ -159,7 +159,7 @@ body{font-family:var(--f-ui);background:var(--navy);color:var(--navy)}
 .tb__rule--t{top:0}.tb__rule--b{bottom:0}.tb__rule--h1{top:54px}.tb__rule--h2{top:104px}
 .tb__rule--l,.tb__rule--r,.tb__rule--v{top:0;height:100%;width:var(--rule);transform-origin:50% 0}
 .tb__rule--l{left:0}.tb__rule--r{right:0}.tb__rule--v{left:50%;top:54px;height:50px}
-.tb__replay{position:absolute;right:10px;bottom:11px;font:500 10px/1 var(--f-ui);letter-spacing:.2em;padding:9px 10px 8px;border:1px solid var(--navy);border-radius:2px;color:var(--navy);
+.tb__replay{position:absolute;right:10px;bottom:11px;font:500 11px/1 var(--f-ui);letter-spacing:.2em;padding:9px 10px 8px;border:1px solid var(--navy);border-radius:2px;color:var(--navy);
   transition:background-color .2s linear,color .2s linear}
 .tb__replay:hover{background:var(--navy);color:var(--white)}
 
@@ -307,4 +307,10 @@ form[data-state="sent"] .form-status{font:400 24px/1.25 var(--f-hand);margin-top
 
 @media (prefers-reduced-motion:reduce){
   .sheet__sweep{display:none}
+}
+
+/* touch: small text controls get a taller hit area without changing how they look */
+@media (pointer:coarse){
+  .txtlink,.tb a{position:relative}   /* .tb__replay is already absolutely positioned */
+  .txtlink::after,.tb a::after,.tb__replay::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;translate:0 -50%}
 }
