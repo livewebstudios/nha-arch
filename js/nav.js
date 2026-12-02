@@ -13,14 +13,15 @@
   });
 
   /* ---------- HELPERS ---------- */
-  var currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  if (currentPage === '' || currentPage === 'index.html') {
+  var currentPage = (window.location.pathname.split('/').pop() || 'home.html').toLowerCase();
+  if (currentPage === 'home') currentPage = 'home.html';   /* hosts that drop the .html extension */
+  if (currentPage === '' || currentPage === 'home.html') {
     document.body.classList.add('is-home');
   }
   function isActive(href) {
     var h = (href || '').toLowerCase();
     if (h === currentPage) return true;
-    if (currentPage === '' && h === 'index.html') return true;
+    if (currentPage === '' && h === 'home.html') return true;
     return false;
   }
   function ac(href) { return isActive(href) ? ' active' : ''; }
@@ -29,11 +30,11 @@
   var headerHTML = ''
     + '<header class="site-header">'
     + '  <div class="nav-bubble">'
-    + '    <a href="index.html" class="nav-bubble__logo" aria-label="NHA Architects home">'
+    + '    <a href="home.html" class="nav-bubble__logo" aria-label="NHA Architects home">'
     + '      <img src="images/logowhite-trans.png" alt="NHA Architects">'
     + '    </a>'
     + '    <div class="nav-bubble__links">'
-    + '      <a href="index.html" class="nav-bubble__link' + ac('index.html') + '">HOME</a>'
+    + '      <a href="home.html" class="nav-bubble__link' + ac('home.html') + '">HOME</a>'
     + '      <a href="about.html" class="nav-bubble__link' + ac('about.html') + '">ABOUT</a>'
     + '      <div class="nav-dropdown">'
     + '        <button class="nav-dropdown__trigger" aria-haspopup="true" aria-expanded="false">'
@@ -68,7 +69,7 @@
 
   var mobileHTML = ''
     + '<nav id="mobile-nav" class="mobile-nav" aria-hidden="true" aria-label="Mobile navigation">'
-    + '  <a href="index.html">HOME</a>'
+    + '  <a href="home.html">HOME</a>'
     + '  <a href="about.html">ABOUT</a>'
     + '  <div class="mobile-nav__group">'
     + '    <div class="mobile-nav__group-title">SERVICES</div>'

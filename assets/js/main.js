@@ -45,11 +45,11 @@
   }
 
   // --- ACTIVE NAV LINK ---
-  const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const currentPage = (window.location.pathname.split('/').pop() || 'home.html').toLowerCase();
   document.querySelectorAll('.nav__link, .mobile-nav a').forEach((link) => {
     const href = (link.getAttribute('href') || '').toLowerCase();
     if (!href || href.startsWith('#')) return;
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+    if (href === currentPage || ((currentPage === '' || currentPage === 'home') && href === 'home.html')) {
       link.classList.add('active');
     }
   });
