@@ -1,5 +1,5 @@
 /* NHA three demos: shared base.
-   Reset, accessibility helpers, demo switcher, pinned CALL bar, footer skeleton, form states.
+   Reset, accessibility helpers, pinned CALL bar, footer skeleton, form states.
    Each demo restyles the footer, form and call bar in its own demo.css. */
 
 /* ---------- reset ---------- */
@@ -36,19 +36,6 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
   .tilt-glare{display:none}
-}
-
-/* ---------- demo switcher (review scaffolding, data-demo-scaffold) ---------- */
-.demo-switcher{position:fixed;right:14px;bottom:14px;z-index:var(--z-switcher);display:flex;align-items:center;gap:2px;padding:4px;border-radius:40px;
-  background:var(--navy);border:1px solid rgba(var(--white-rgb),.35);box-shadow:0 6px 24px rgba(0,0,0,.35);
-  font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em}
-.demo-switcher a{display:grid;place-items:center;min-width:32px;height:32px;padding:0 10px;border-radius:30px;color:var(--white)}
-.demo-switcher a:hover{background:rgba(var(--white-rgb),.16)}
-.demo-switcher a[aria-current="page"]{background:var(--orange);color:var(--navy)}
-.demo-switcher a.demo-switcher__all{padding:0 12px}
-@media (max-width:767px){
-  .demo-switcher{right:8px;bottom:calc(var(--callbar-h) + 8px + env(safe-area-inset-bottom,0px))}
-  .demo-switcher a{min-width:30px;height:30px;padding:0 8px}
 }
 
 /* ---------- pinned CALL bar, phones only ---------- */

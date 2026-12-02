@@ -47,7 +47,7 @@ section[tabindex="-1"]:focus{outline:none}
   display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:40px;border:1px solid transparent;
   transition:padding .3s var(--ease-out),background-color .3s var(--ease-out),border-color .3s var(--ease-out)}
 .nav__logo{display:block;flex:none}
-.nav__logo img{height:46px;width:auto;transition:height .3s var(--ease-out)}
+.nav__logo img{height:62px;width:auto;transition:height .3s var(--ease-out)}
 .nav__pill{display:none}
 .nav__pill ul{display:flex;gap:4px;padding:5px;border-radius:40px;background:rgba(var(--navy-rgb),.55);border:1px solid rgba(var(--white-rgb),.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .nav__pill a{display:block;padding:11px 18px;border-radius:30px;font:500 13px/1 var(--sans);letter-spacing:.14em;color:var(--white);transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
@@ -57,7 +57,7 @@ section[tabindex="-1"]:focus{outline:none}
 .nav__call:hover{background:var(--orange-lt)}
 .nav__menu{min-height:44px;padding:0 20px;border-radius:40px;background:rgba(var(--navy-rgb),.6);border:1px solid rgba(var(--white-rgb),.3);color:var(--white);font:500 13px/1 var(--sans);letter-spacing:.16em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .nav.is-stuck{position:fixed;top:8px;left:8px;right:8px;padding:5px 6px 5px 16px;background:rgba(var(--navy-rgb),.78);border-color:rgba(var(--white-rgb),.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.nav.is-stuck .nav__logo img{height:38px}
+.nav.is-stuck .nav__logo img{height:46px}
 .nav.is-stuck .nav__pill ul{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
 .nav.is-stuck .nav__pill a{padding:9px 14px}
 .nav.is-stuck .nav__call{padding:11px 18px}
@@ -227,10 +227,10 @@ form[data-state="sent"] .form-status{font:400 28px/1.1 var(--serif)}
 @media (min-width:768px){
   :root{--gutter:16px;--radius:22px;--hero-h:max(520px,min(720px,calc(100svh - 180px)))}
   .nav{left:calc(var(--gutter) + 28px);right:calc(var(--gutter) + 28px);top:calc(var(--gutter) + 22px)}
-  .nav__logo img{height:66px}
+  .nav__logo img{height:94px}
   .nav__call{display:block}
   .nav.is-stuck{top:10px;left:16px;right:16px;padding:6px 8px 6px 20px}
-  .nav.is-stuck .nav__logo img{height:44px}
+  .nav.is-stuck .nav__logo img{height:56px}
   .giant{left:0;top:0;width:100%}
   .giant--line text{stroke-width:1.25px}
   .wipe{height:5px;margin-top:-2.5px}

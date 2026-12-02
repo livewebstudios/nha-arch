@@ -13,7 +13,7 @@ body{background:var(--navy);color:var(--white);font-family:var(--font);font-size
 
 /* ---------- header ---------- */
 .top{background:var(--paper-lt);color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gut);border-bottom:3px solid var(--orange)}
-.top__logo{width:auto;height:54px}
+.top__logo{width:auto;height:78px}
 .top__by{font-size:12px;font-weight:600;letter-spacing:.2em;text-align:right}
 
 /* ---------- intro ---------- */
@@ -79,7 +79,7 @@ body{background:var(--navy);color:var(--white);font-family:var(--font);font-size
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .top__logo{height:44px}
+  .top__logo{height:58px}
   .top__by{font-size:11px;letter-spacing:.16em;max-width:15ch}
   .opt{padding:16px 16px 20px;border-radius:16px}
   .opt__facts>div{grid-template-columns:104px minmax(0,1fr)}

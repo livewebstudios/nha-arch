@@ -50,7 +50,7 @@ a.tile{cursor:pointer}
 .boardnav{position:relative;z-index:8;align-self:start;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 0;color:var(--white);pointer-events:none}
 .boardnav>*{pointer-events:auto;min-width:0}
 .boardnav__logo{flex:none;border-radius:6px}
-.boardnav__logo img{height:44px;width:auto}
+.boardnav__logo img{height:58px;width:auto}
 .pill{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid rgba(var(--white-rgb),.28);border-radius:30px;padding:5px}
 .pill::-webkit-scrollbar{display:none}
@@ -77,7 +77,7 @@ a.tile{cursor:pointer}
 .hero__giant{display:block;font-size:var(--giant);letter-spacing:-.06em;line-height:1;margin-bottom:-.14em;white-space:nowrap}
 .hero__word,.hero__dot{display:inline-block}
 .hero__dot{color:var(--orange)}
-.hero__chip{position:absolute;left:14px;top:70px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(var(--white-rgb),.28);
+.hero__chip{position:absolute;left:14px;top:86px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(var(--white-rgb),.28);
   border-radius:14px;padding:10px 12px;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:.14em}
 .hero__chip span{display:block}
 
@@ -205,7 +205,7 @@ form[data-state="sent"] .form-status{font-size:clamp(26px,7vw,34px);font-weight:
   transform:translateY(-110%);visibility:hidden;transition:transform .4s var(--ease-out),visibility 0s linear .4s}
 .bar.is-visible{transform:none;visibility:visible;transition:transform .4s var(--ease-out),visibility 0s}
 .bar__logo{flex:none;border-radius:4px}
-.bar__logo img{height:34px;width:auto}
+.bar__logo img{height:42px;width:auto}
 .bar__nav{flex:1;min-width:0}
 .bar__nav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .bar__nav ul::-webkit-scrollbar{display:none}
@@ -265,7 +265,8 @@ form[data-state="sent"] .form-status{font-size:clamp(26px,7vw,34px);font-weight:
     height:100vh;height:100svh;min-height:720px;max-width:1818px;margin-inline:auto;perspective:1600px}
 
   .boardnav{grid-area:1/1/2/8;padding:calc(var(--u) * 1.1) calc(var(--u) * 1.4) 0}
-  .boardnav__logo img{height:calc(var(--u) * 4)}
+  .boardnav__logo img{height:calc(var(--u) * 5.5)}
+  @media (max-width:1279px){ .boardnav__logo img{height:calc(var(--u) * 4.3)} }   /* narrow boards: keep all six nav items in the pill */
   .pill a{font-size:clamp(11px,calc(var(--u) * .8),12.5px);padding:calc(var(--u) * .7) calc(var(--u) * .88)}
 
   .tile--hero{grid-area:1/1/5/8;height:auto;--giant:25vw}
