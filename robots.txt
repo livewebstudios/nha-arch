@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /assets/stitch_architect_portfolio_website/
+Disallow: /three-demos/
 
 Sitemap: https://nha-arch.com/sitemap.xml
